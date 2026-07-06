@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: adoring-elbakyan-ff0b78ade2-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-549074-coll-eaad1af4532849bdac860f0085ad4f88/ # e.g. /infallible-naveen-... adoring-elbakyan-ff0b78ade2/
+  scaleTargetRef:
+    name: adoring-elbakyan-ff0b78ade2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: adoring-elbakyan-ff0b78ade2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
